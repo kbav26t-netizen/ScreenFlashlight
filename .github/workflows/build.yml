@@ -1,4 +1,4 @@
-name: Build APK
+name: Build Signed APK
 
 on:
   push:
@@ -27,8 +27,16 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Build with Gradle
-      run: ./gradlew assembleDebug
+    - name: Decode keystore
+      run: echo "$KEYSTORE_BASE64" | base64 -d > flashlight.keystore
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+
+    - name: Build signed APK
+      run: ./gradlew assembleRelease
+      env:
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
 
     - name: Create Release
       uses: softprops/action-gh-release@v2
@@ -36,5 +44,5 @@ jobs:
       with:
         tag_name: v${{ github.run_number }}
         name: фонарик-экран v${{ github.run_number }}
-        files: app/build/outputs/apk/debug/фонарик-экран.apk
+        files: app/build/outputs/apk/release/фонарик-экран-release.apk
         generate_release_notes: true
