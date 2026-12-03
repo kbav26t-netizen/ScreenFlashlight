@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Экран-фонарик</string>
+    <string name="accessibility_service_description">Перехватывает тройное нажатие кнопок громкости для включения/выключения экранного фонарика.</string>
+    <string name="btn_toggle_on">Включить фонарик</string>
+    <string name="btn_toggle_off">Выключить фонарик</string>
+    <string name="color_white">Белый</string>
+    <string name="color_red">Красный</string>
+    <string name="color_green">Зелёный</string>
+    <string name="status_off">Статус: Выключен</string>
+    <string name="status_on">Статус: Включен</string>
+    <string name="triple_press_info">Тройное нажатие кнопки громкости (↑ или ↓) включает/выключает фонарик</string>
+    <string name="btn_enable_accessibility">Включить службу доступности</string>
+    <string name="btn_test">Проверить переключение вручную</string>
+</resources>
