@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Button
 import android.widget.RadioGroup
 import android.widget.TextView
@@ -15,6 +16,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var radioGroupColor: RadioGroup
     private lateinit var tvStatus: TextView
     private lateinit var btnTest: Button
+    private lateinit var btnSettings: Button
 
     private var isFlashlightOn = false
     private var selectedColor = Color.WHITE
@@ -27,6 +29,7 @@ class MainActivity : AppCompatActivity() {
         radioGroupColor = findViewById(R.id.radioGroupColor)
         tvStatus = findViewById(R.id.tvStatus)
         btnTest = findViewById(R.id.btnTest)
+        btnSettings = findViewById(R.id.btnSettings)
 
         setupListeners()
         loadState()
@@ -54,6 +57,16 @@ class MainActivity : AppCompatActivity() {
 
         btnTest.setOnClickListener {
             if (isFlashlightOn) stopFlashlight() else startFlashlight()
+        }
+
+        btnSettings.setOnClickListener {
+            try {
+                val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                startActivity(intent)
+            } catch (e: Exception) {
+                val intent = Intent(Settings.ACTION_SETTINGS)
+                startActivity(intent)
+            }
         }
     }
 
